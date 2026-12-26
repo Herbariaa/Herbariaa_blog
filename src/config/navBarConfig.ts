@@ -64,6 +64,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "material-symbols:security",
 			},
 			{
+				name: "ai-prod-bench（CUDA / TensorRT / RAG）",
+				url: "https://github.com/Herbariaa/ai-prod-bench",
+				external: true,
+				icon: "material-symbols:monitoring",
+			},
+			{
 				name: "GitHub 主页",
 				url: "https://github.com/Herbariaa",
 				external: true,

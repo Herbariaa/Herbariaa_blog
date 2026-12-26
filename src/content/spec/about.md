@@ -14,14 +14,15 @@
 | **[docrag](https://github.com/Herbariaa/docrag)** · [复盘](/posts/400-docrag-rag-evaluation/) | 可评测的中文 RAG：标题层级分块、BM25 + 哈希向量 RRF 融合、词面重排、引用式回答与降级；公开 qrels、Recall@K / MRR 与局限 | Python · BM25 · RRF · FastAPI |
 | **[invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine)** · [复盘](/posts/401-invest-opt-engine-python-cpp/) | 带预算约束与箱约束的均值-方差 QP：精确投影 + FISTA 自适应重启；Python 参考实现与 C++ 动态库同构对拍（60 组随机问题权重最大差 2.22e-16） | Python · C++17 · ctypes · FastAPI |
 | **[agent-guard](https://github.com/Herbariaa/agent-guard)** · [复盘](/posts/402-agent-guard-tool-calling/) | 工具调用型 Agent 的运行时护栏：策略、fail-closed 人工审批、预算、只读重试、脱敏 JSONL 审计轨迹 | Python · Agent · Human-in-the-loop |
+| **[ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench)** · [复盘](/posts/405-rag-recall-evaluation/) | CUDA 回测、TensorRT FP16 与 RAG 重排的合成 benchmark；生产参考数字与公开实测分开标注，CPU 测试 / CI / ONNX 对拍 | CUDA · TensorRT · RAG · Python |
 
-三个项目均为 MIT 协议、带测试与 CI 的个人开源项目，演示数据是合成/虚构的。公司项目的代码与数据不公开。
+四个项目均为 MIT 协议、带测试与 CI 的个人开源项目，演示数据是合成/虚构的。公司项目的代码与数据不公开。
 
 ## 这个博客写什么
 
-- **项目复盘**：docrag、invest-opt-engine、agent-guard 的设计取舍、实测结果和没做好的地方；「提升」与「代价」放在同一张表里。
+- **项目复盘**：docrag、invest-opt-engine、agent-guard、ai-prod-bench 的设计取舍、实测结果和没做好的地方；「提升」与「代价」放在同一张表里。
 - **工程笔记**：Linux / Shell / Git、Python / PyTorch / FastAPI、LLM / LangChain / LangGraph 等学习整理。它们是学习过程的记录，欢迎挑错；真正的项目结论以带「项目复盘」分类的文章和对应仓库为准。
-- 文章里的指标均为本机实测并附复现命令；合成数据会明确标注，不把演示数字写成业务成果。
+- 公开仓库里带结果的指标均为本机实测并附复现命令；生产数字会标注为公司参考，不写成公开实测；合成数据会明确标注。
 
 ## 数学系出身带给我什么
 
