@@ -1,8 +1,7 @@
 ---
 title: 003-Python
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Python 系统学习笔记：语法、数据结构、面向对象、并发、标准库与工程实践。
 tags:
   - 主线
 category: 全栈开发基础

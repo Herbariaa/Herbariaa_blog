@@ -1,8 +1,7 @@
 ---
 title: 008-JavaScript
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: JavaScript 学习笔记：作用域与闭包、原型、异步、事件循环与 DOM 操作。
 tags:
   - 主线
 category: 全栈开发基础

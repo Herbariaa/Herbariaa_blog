@@ -1,8 +1,7 @@
 ---
 title: 010-TypeScript
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: TypeScript 学习笔记：类型系统、泛型、类型收窄、模块与工程配置。
 tags:
   - 主线
 category: 全栈开发基础

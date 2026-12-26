@@ -1,8 +1,7 @@
 ---
 title: 000-Linux 环境配置
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Linux 开发环境搭建笔记：系统配置、常用工具、终端效率与开发依赖安装。
 tags:
   - 主线
 category: 全栈开发基础

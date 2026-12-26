@@ -1,8 +1,7 @@
 ---
 title: 012-Next.js
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Next.js 学习笔记：路由、服务端渲染、数据获取、缓存与部署要点。
 tags:
   - 主线
 category: 全栈开发基础

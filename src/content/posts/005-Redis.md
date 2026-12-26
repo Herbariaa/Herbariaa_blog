@@ -1,8 +1,7 @@
 ---
 title: 005-Redis
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Redis 学习笔记：核心数据结构、持久化、缓存问题、分布式锁与高可用。
 tags:
   - 主线
 category: 全栈开发基础

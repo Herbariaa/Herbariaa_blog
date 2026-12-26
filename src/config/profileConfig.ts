@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "杜成林",
 
 	// 个人签名
-	bio: "全栈AI工程师",
+	bio: "全栈 AI 工程师 · LLM 应用 / 算法工程化",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons

@@ -39,76 +39,41 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 留言板
 	// links.push(LinkPresets.Guestbook);
 
-	// 我的及其子菜单
+	// 作品：面向求职和招聘方，把开源项目放在一级导航
 	links.push({
-		name: "我的",
+		name: "作品",
 		url: "#",
-		icon: "material-symbols:person",
-		children: [
-			// 相册
-			LinkPresets.Gallery,
-
-			// 追番
-			LinkPresets.Anime,
-
-			// 番组计划
-			LinkPresets.Bangumi,
-		],
-	});
-
-	// 关于及其子菜单
-	links.push({
-		name: "关于",
-		url: "#",
-		icon: "material-symbols:info",
-		children: [
-			// 打赏
-			LinkPresets.Sponsor,
-
-			// 关于页面
-			LinkPresets.About,
-		],
-	});
-
-	// 自定义导航栏链接
-	links.push({
-		name: "链接",
-		url: "#",
-		icon: "material-symbols:link",
-		// 子菜单
+		icon: "material-symbols:deployed-code",
 		children: [
 			{
-				name: "GitHub",
-				url: "https://github.com/Herbariaa",
+				name: "docrag（RAG 检索与评测）",
+				url: "https://github.com/Herbariaa/docrag",
 				external: true,
-				icon: "fa7-brands:github",
+				icon: "material-symbols:article",
 			},
-			// {
-			// 	name: "Gitee",
-			// 	url: "https://gitee.com/CuteLeaf/Firefly",
-			// 	external: true,
-			// 	icon: "fa7-brands:gitee",
-			// },
-			// {
-			// 	name: "QQ交流群",
-			// 	url: "https://qm.qq.com/q/ZGsFa8qX2G",
-			// 	external: true,
-			// 	icon: "fa7-brands:qq",
-			// },
 			{
-				name: "MilitAI",
-				url: "https://militai.top",
+				name: "invest-opt-engine（组合优化）",
+				url: "https://github.com/Herbariaa/invest-opt-engine",
 				external: true,
 				icon: "material-symbols:terminal",
 			},
 			{
-				name: "Firefly文档",
-				url: "https://docs-firefly.cuteleaf.cn",
+				name: "agent-guard（Agent 护栏）",
+				url: "https://github.com/Herbariaa/agent-guard",
 				external: true,
-				icon: "material-symbols:docs",
+				icon: "material-symbols:security",
+			},
+			{
+				name: "GitHub 主页",
+				url: "https://github.com/Herbariaa",
+				external: true,
+				icon: "fa7-brands:github",
 			},
 		],
 	});
+
+	// 关于
+	links.push(LinkPresets.About);
 
 
 	return { links } as NavBarConfig;

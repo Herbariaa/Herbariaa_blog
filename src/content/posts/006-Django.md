@@ -1,8 +1,7 @@
 ---
 title: 006-Django
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Django 开发笔记：ORM、路由、模板、认证与项目工程化实践。
 tags:
   - 主线
 category: 全栈开发基础

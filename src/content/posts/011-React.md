@@ -1,8 +1,7 @@
 ---
 title: 011-React
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: React 学习笔记：组件化、Hooks、状态管理、渲染机制与性能优化思路。
 tags:
   - 主线
 category: 全栈开发基础

@@ -1,8 +1,7 @@
 ---
 title: 005-PostgreSQL
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: PostgreSQL 学习笔记：数据类型、索引、查询优化、事务与扩展能力整理。
 tags:
   - 主线
 category: 全栈开发基础

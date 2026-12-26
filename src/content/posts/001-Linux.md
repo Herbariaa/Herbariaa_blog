@@ -1,8 +1,7 @@
 ---
 title: 001-Linux
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Linux 系统学习笔记：文件系统、权限、进程、网络与常用命令的整理。
 tags:
   - 主线
 category: 全栈开发基础

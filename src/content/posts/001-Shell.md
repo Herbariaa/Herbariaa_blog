@@ -1,8 +1,7 @@
 ---
 title: 001-Shell
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Shell 脚本学习笔记：变量、控制流、管道、文本处理与常见脚本写法。
 tags:
   - 主线
 category: 全栈开发基础

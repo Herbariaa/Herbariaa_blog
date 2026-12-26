@@ -1,8 +1,7 @@
 ---
 title: 102-PyTorch
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: PyTorch 学习笔记：张量、自动求导、模型训练、DataLoader 与调试经验。
 tags:
   - 主线
 category: AI与LLM基础

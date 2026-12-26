@@ -1,8 +1,7 @@
 ---
 title: 006-FastAPI
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: FastAPI 学习笔记：依赖注入、Pydantic、异步、生命周期与接口工程实践。
 tags:
   - 主线
 category: 全栈开发基础

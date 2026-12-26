@@ -1,8 +1,7 @@
 ---
 title: 015-CI & CD
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: CI/CD 学习笔记：流水线设计、自动化测试、构建产物、发布与回滚策略。
 tags:
   - 主线
 category: 全栈开发基础

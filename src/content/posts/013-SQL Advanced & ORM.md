@@ -1,8 +1,7 @@
 ---
 title: 013-SQL Advanced & ORM
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: 进阶 SQL 与 ORM 笔记：窗口函数、CTE、子查询优化与 ORM 的使用边界。
 tags:
   - 主线
 category: 全栈开发基础

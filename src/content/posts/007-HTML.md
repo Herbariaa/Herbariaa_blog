@@ -1,8 +1,7 @@
 ---
 title: 007-HTML
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: HTML 学习笔记：语义化标签、表单、媒体、无障碍与文档结构基础。
 tags:
   - 主线
 category: 全栈开发基础

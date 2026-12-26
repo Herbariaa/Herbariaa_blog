@@ -1,8 +1,7 @@
 ---
 title: 009-Node.js
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Node.js 学习笔记：模块机制、事件循环、流、进程与网络编程基础。
 tags:
   - 主线
 category: 全栈开发基础

@@ -1,8 +1,7 @@
 ---
 title: 014-Docker
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: Docker 学习笔记：镜像与容器、网络、数据卷、Compose 与常用排障命令。
 tags:
   - 主线
 category: 全栈开发基础

@@ -1,8 +1,7 @@
 ---
 title: 203-LangChain
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: LangChain 学习笔记：核心抽象、链与工具调用、检索封装及工程取舍。
 tags:
   - 主线
 category: AI工程与框架

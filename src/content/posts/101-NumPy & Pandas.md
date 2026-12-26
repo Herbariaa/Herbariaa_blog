@@ -1,8 +1,7 @@
 ---
 title: 101-NumPy & Pandas
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: NumPy 与 Pandas 学习笔记：数组内存布局、索引、聚合、分组与性能要点。
 tags:
   - 主线
 category: AI与LLM基础

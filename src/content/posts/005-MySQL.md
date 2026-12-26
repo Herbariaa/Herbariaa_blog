@@ -1,8 +1,7 @@
 ---
 title: 005-MySQL
 published: 2026-01-01
-description: 关于XXX的笔记
-image: api
+description: MySQL 学习笔记：索引、事务、锁、执行计划与 SQL 优化要点。
 tags:
   - 主线
 category: 全栈开发基础
