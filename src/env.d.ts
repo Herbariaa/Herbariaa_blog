@@ -26,8 +26,6 @@ declare global {
 		toggleFloatingTOC: () => void;
 		tocInternalNavigation: boolean;
 		// swup is defined in global.d.ts
-		closeAnnouncement: () => void;
-		// __fireflyMusic type is defined in global.d.ts
 		semifullScrollHandler?: (() => void) | undefined;
 		initSemifullScrollDetection?: () => void;
 	}

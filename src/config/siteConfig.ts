@@ -94,21 +94,6 @@ export const siteConfig: SiteConfig = {
 	// 示例："Asia/Shanghai", "UTC", 如果为空，则按照构建服务器的时区进行时区转换
 	timezone: "Asia/Shanghai",
 
-	// 页面开关配置 - 控制特定页面的访问权限，设为false会返回404并自动隐藏对应的导航栏菜单项
-	pages: {
-		// 友链页面开关
-		friends: false,
-		// 打赏页面开关
-		sponsor: false,
-		// 留言板页面开关，需要配置评论系统
-		guestbook: false,
-		// 番组计划页面开关，含追番、游戏、书籍和音乐
-		bangumi: false,
-		// 相册页面开关
-		gallery: false,
-		// 追番页面开关
-		anime: false,
-	},
 
 	// 分类导航栏开关，在首页和归档页顶部显示分类快捷导航
 	categoryBar: true,
