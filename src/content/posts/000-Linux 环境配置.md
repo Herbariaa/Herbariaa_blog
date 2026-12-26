@@ -1,11 +1,15 @@
 ---
-title: 000-Linux 环境配置
-published: 2026-01-01
-description: Linux 开发环境搭建笔记：系统配置、常用工具、终端效率与开发依赖安装。
+title: "Linux 开发环境搭建：Ubuntu Server 虚拟机与常用配置"
+published: 2025-09-08
+description: "在 macOS 上用 VMware Fusion 安装 Ubuntu Server 24.04，并完成网络、镜像源、SSH 与常用开发工具配置。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Linux"
+  - "Ubuntu"
+  - "环境配置"
+  - "VMware"
+category: "编程语言与工程基础"
 ---
+
 参考链接: https://blog.csdn.net/daizhe/article/details/151224325
 
 # VMware Fusion + Ubuntu 24.04 Server 配置方案

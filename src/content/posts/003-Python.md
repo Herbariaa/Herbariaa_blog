@@ -1,11 +1,15 @@
 ---
-title: 003-Python
-published: 2026-01-01
-description: Python 系统学习笔记：语法、数据结构、面向对象、并发、标准库与工程实践。
+title: "Python 系统笔记：语法、数据结构与工程实践"
+published: 2025-11-01
+description: "从基础语法、数据结构、面向对象到并发与标准库的 Python 学习笔记，包含大量示例与踩坑记录。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Python"
+  - "面向对象"
+  - "并发"
+  - "标准库"
+category: "编程语言与工程基础"
 ---
+
 ## 第一章 基础知识
 
 ### 一、计算机基础与Python语言概览

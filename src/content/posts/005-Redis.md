@@ -1,11 +1,15 @@
 ---
-title: 005-Redis
-published: 2026-01-01
-description: Redis 学习笔记：核心数据结构、持久化、缓存问题、分布式锁与高可用。
+title: "Redis 笔记：数据结构、持久化与缓存实战"
+published: 2025-12-08
+description: "Redis 核心数据结构与内存模型、持久化、高可用、缓存问题与分布式锁。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Redis"
+  - "缓存"
+  - "持久化"
+  - "分布式锁"
+category: "后端与数据存储"
 ---
+
 ### 一、核心数据结构与内存模型
 
 对于已有 MySQL/PostgreSQL 基础的开发者而言，学习 Redis 的首要任务不是记忆命令，而是完成从“关系型表结构”到“内存原生数据结构”的思维范式迁移。本阶段将帮助你建立正确的 Redis 数据建模认知，避免将 Redis 误用为“内存版 MySQL”。

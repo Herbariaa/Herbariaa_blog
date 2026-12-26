@@ -1,11 +1,15 @@
 ---
-title: 008-JavaScript
-published: 2026-01-01
-description: JavaScript 学习笔记：作用域与闭包、原型、异步、事件循环与 DOM 操作。
+title: "JavaScript 笔记：作用域、异步与运行时原理"
+published: 2026-01-10
+description: "JavaScript 基础语法、闭包与原型、异步与事件循环、运行时原理及 DOM 操作。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "JavaScript"
+  - "异步"
+  - "事件循环"
+  - "DOM"
+category: "前端与全栈"
 ---
+
 ### 一、基础语法与核心思维
 
 本阶段是 JavaScript 学习的基石。不同于其他强类型语言，JavaScript 的“简单”往往伴随着隐式行为与历史包袱。本笔记将聚焦于**现代标准（ES6+）**，同时点出必要的历史背景，帮助读者建立正确的语言心智模型。

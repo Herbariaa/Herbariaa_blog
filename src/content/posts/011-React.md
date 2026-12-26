@@ -1,11 +1,15 @@
 ---
-title: 011-React
-published: 2026-01-01
-description: React 学习笔记：组件化、Hooks、状态管理、渲染机制与性能优化思路。
+title: "React 笔记：组件、Hooks 与渲染机制"
+published: 2026-01-25
+description: "React 核心心智模型、Hooks、状态管理、服务端组件与性能优化。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "React"
+  - "Hooks"
+  - "状态管理"
+  - "性能优化"
+category: "前端与全栈"
 ---
+
 ### 一、核心心智模型与 JSX/TSX 深度整合
 
 对于已有 TypeScript 和 Node.js 基础的开发者而言，学习 React 最大的挑战并非语法本身，而是**心智模型的切换**。React 不是模板引擎，而是一个基于 JavaScript/TypeScript 的 UI 状态映射函数。本阶段将帮助你建立正确的声明式思维，并掌握 TSX 在编译层面的真实行为。

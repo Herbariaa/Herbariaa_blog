@@ -1,11 +1,15 @@
 ---
-title: 101-NumPy & Pandas
-published: 2026-01-01
-description: NumPy 与 Pandas 学习笔记：数组内存布局、索引、聚合、分组与性能要点。
+title: "NumPy 与 Pandas 笔记：数组、索引与数据处理"
+published: 2026-03-10
+description: "NumPy 多维数组与广播、Pandas 索引与聚合、内存布局与性能优化。"
 tags:
-  - 主线
-category: AI与LLM基础
+  - "NumPy"
+  - "Pandas"
+  - "数据处理"
+  - "性能"
+category: "AI 基础与模型"
 ---
+
 ### 一、NumPy核心基础与多维数组运算
 
 #### 1. NumPy简介与环境准备

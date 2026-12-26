@@ -1,11 +1,15 @@
 ---
-title: 015-CI & CD
-published: 2026-01-01
-description: CI/CD 学习笔记：流水线设计、自动化测试、构建产物、发布与回滚策略。
+title: "CI/CD 笔记：流水线、自动化测试与发布"
+published: 2026-02-15
+description: "CI/CD 核心概念、GitHub Actions 等工具链、自动化测试、构建产物与发布回滚。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "CI/CD"
+  - "GitHub Actions"
+  - "自动化测试"
+  - "部署"
+category: "推理加速与部署"
 ---
+
 ### 一、基础认知与核心概念
 
 > **前言**  

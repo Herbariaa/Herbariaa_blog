@@ -1,11 +1,15 @@
 ---
-title: 005-PostgreSQL
-published: 2026-01-01
-description: PostgreSQL 学习笔记：数据类型、索引、查询优化、事务与扩展能力整理。
+title: "PostgreSQL 笔记：架构、索引与扩展能力"
+published: 2025-12-02
+description: "PostgreSQL 架构、与 MySQL 的差异、索引与查询优化、扩展生态与运维管理。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "PostgreSQL"
+  - "索引"
+  - "查询优化"
+  - "事务"
+category: "后端与数据存储"
 ---
+
 ### 一、PostgreSQL架构与MySQL核心差异
 
 本阶段是 MySQL 开发者理解 PostgreSQL 的基石。很多在 MySQL 中习以为常的行为在 PG 中完全不同，若不理解底层原因，极易在生产环境中踩坑。

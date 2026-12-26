@@ -1,11 +1,15 @@
 ---
-title: 005-MySQL
-published: 2026-01-01
-description: MySQL 学习笔记：索引、事务、锁、执行计划与 SQL 优化要点。
+title: "MySQL 笔记：索引、事务、锁与查询优化"
+published: 2025-11-25
+description: "MySQL 基础、高级查询、索引与执行计划、事务与锁、MySQL 8 新特性及 SQL 优化实践。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "MySQL"
+  - "索引"
+  - "事务"
+  - "SQL优化"
+category: "后端与数据存储"
 ---
+
 ### 一、MySQL基础入门与环境构建
 
 #### 1. 数据库核心概念与MySQL概述

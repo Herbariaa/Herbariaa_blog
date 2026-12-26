@@ -1,11 +1,15 @@
 ---
-title: 014-Docker
-published: 2026-01-01
-description: Docker 学习笔记：镜像与容器、网络、数据卷、Compose 与常用排障命令。
+title: "Docker 笔记：镜像、容器与 Compose 实战"
+published: 2026-02-10
+description: "Docker 镜像与容器、数据卷与网络、多阶段构建、Compose 编排与常见排障。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Docker"
+  - "容器"
+  - "Compose"
+  - "多阶段构建"
+category: "推理加速与部署"
 ---
+
 ### 一、基础认知与核心概念
 
 > **前置知识确认**  

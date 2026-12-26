@@ -1,11 +1,15 @@
 ---
-title: 203-LangChain
-published: 2026-01-01
-description: LangChain 学习笔记：核心抽象、链与工具调用、检索封装及工程取舍。
+title: "LangChain 笔记：模型抽象、链与工具调用"
+published: 2026-06-15
+description: "LangChain 核心抽象、模型交互、提示词模板、链与工具调用、检索封装及工程取舍。"
 tags:
-  - 主线
-category: AI工程与框架
+  - "LangChain"
+  - "Prompt"
+  - "工具调用"
+  - "RAG"
+category: "LLM 应用与 Agent"
 ---
+
 ### 一、LangChain 核心基石与模型交互
 
 本阶段是构建大语言模型应用的起点，重点在于掌握 LangChain 如何标准化对接各类大模型，并建立从输入构建到结构化输出的完整单链路闭环。建议将本阶段细分为以下四个核心模块进行学习：

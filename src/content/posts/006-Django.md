@@ -1,11 +1,15 @@
 ---
-title: 006-Django
-published: 2026-01-01
-description: Django 开发笔记：ORM、路由、模板、认证与项目工程化实践。
+title: "Django 笔记：MTV 架构、ORM 与工程化实践"
+published: 2025-12-15
+description: "Django 的 MTV 架构、ORM、表单与认证、性能优化、异步与生产部署。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Django"
+  - "ORM"
+  - "Web"
+  - "认证授权"
+category: "后端与数据存储"
 ---
+
 ### 一、核心机制与 MTV 架构落地
 
 #### 1.1 Django 的设计哲学与项目结构

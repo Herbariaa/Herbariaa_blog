@@ -1,11 +1,15 @@
 ---
-title: 102-PyTorch
-published: 2026-01-01
-description: PyTorch 学习笔记：张量、自动求导、模型训练、DataLoader 与调试经验。
+title: "PyTorch 笔记：张量、自动求导与训练循环"
+published: 2026-03-20
+description: "PyTorch 张量与计算图、自动微分、模型训练、DataLoader 与常见调试问题。"
 tags:
-  - 主线
-category: AI与LLM基础
+  - "PyTorch"
+  - "自动求导"
+  - "DataLoader"
+  - "训练"
+category: "AI 基础与模型"
 ---
+
 ### 一、张量、自动微分与计算图
 
 本阶段是 PyTorch 深度学习体系的基石。在搭建任何神经网络之前，必须深入理解 PyTorch 的两大核心抽象：**张量（Tensor）** 作为数据载体，以及 **自动微分引擎（Autograd）** 作为梯度计算的驱动力。掌握这两者，不仅是学会调用 API，更是为了在后续遇到梯度异常、显存溢出或性能瓶颈时，具备从底层原理出发进行 Debug 的能力。

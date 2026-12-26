@@ -1,11 +1,15 @@
 ---
-title: 012-Next.js
-published: 2026-01-01
-description: Next.js 学习笔记：路由、服务端渲染、数据获取、缓存与部署要点。
+title: "Next.js 笔记：路由、服务端渲染与部署"
+published: 2026-01-30
+description: "Next.js 路由系统、数据获取与服务端渲染、缓存策略与生产部署。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Next.js"
+  - "SSR"
+  - "路由"
+  - "部署"
+category: "前端与全栈"
 ---
+
 ### 一、核心范式与路由系统
 
 对于已有 React 基础的开发者而言，学习 Next.js App Router 最大的挑战并非 API 本身，而是**心智模型的切换**。在传统的 Create React App 或 Vite + React 项目中，我们习惯了“一切皆客户端组件”；而在 Next.js App Router 中，默认的一切皆服务端。本节将帮助你建立正确的 RSC 思维，并掌握文件系统路由的核心机制。

@@ -1,11 +1,15 @@
 ---
-title: 006-FastAPI
-published: 2026-01-01
-description: FastAPI 学习笔记：依赖注入、Pydantic、异步、生命周期与接口工程实践。
+title: "FastAPI 笔记：依赖注入、Pydantic 与异步接口"
+published: 2025-12-22
+description: "FastAPI 的类型提示、依赖注入、Pydantic 校验、异步编程、生命周期与接口工程实践。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "FastAPI"
+  - "Pydantic"
+  - "异步"
+  - "RESTful API"
+category: "后端与数据存储"
 ---
+
 ### 一、核心基础与范式转换
 
 > 🎯 **本阶段目标**：理解 FastAPI “类型即文档、类型即校验、类型即序列化”的核心哲学，掌握其区别于 Django 的声明式开发模式，建立对 ASGI 异步模型的直观认知。

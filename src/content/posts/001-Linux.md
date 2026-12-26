@@ -1,11 +1,16 @@
 ---
-title: 001-Linux
-published: 2026-01-01
-description: Linux 系统学习笔记：文件系统、权限、进程、网络与常用命令的整理。
+title: "Linux 系统管理笔记：文件系统、权限、进程与网络"
+published: 2025-09-20
+description: "Linux 常用命令与系统管理知识整理：文件系统、用户权限、进程管理、网络配置、systemd 与日志排查。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Linux"
+  - "Shell"
+  - "权限"
+  - "进程"
+  - "网络"
+category: "编程语言与工程基础"
 ---
+
 ### 一、Linux系统入门与基础环境构建
 
 #### 1.1 Linux操作系统概述与发行版选择

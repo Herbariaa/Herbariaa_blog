@@ -1,11 +1,15 @@
 ---
-title: 007-HTML
-published: 2026-01-01
-description: HTML 学习笔记：语义化标签、表单、媒体、无障碍与文档结构基础。
+title: "HTML 笔记：语义化、表单与无障碍"
+published: 2026-01-02
+description: "HTML 文档结构、表单与多媒体、语义化与无障碍、工程化实践与性能检测。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "HTML"
+  - "语义化"
+  - "表单"
+  - "无障碍"
+category: "前端与全栈"
 ---
+
 ### 一、HTML 核心基础与文档结构
 
 > 📖 **阶段导读**  

@@ -1,11 +1,15 @@
 ---
-title: 001-Shell
-published: 2026-01-01
-description: Shell 脚本学习笔记：变量、控制流、管道、文本处理与常见脚本写法。
+title: "Shell 脚本笔记：变量、流程控制与文本处理"
+published: 2025-10-05
+description: "Shell 变量与运算、条件与循环、函数、管道与文本处理，以及 Nginx 配置生成等脚本示例。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Shell"
+  - "Bash"
+  - "脚本"
+  - "文本处理"
+category: "编程语言与工程基础"
 ---
+
 ### 一、Shell初探与环境基石
 
 #### 1. Shell的本质与定位

@@ -1,11 +1,15 @@
 ---
-title: 009-Node.js
-published: 2026-01-01
-description: Node.js 学习笔记：模块机制、事件循环、流、进程与网络编程基础。
+title: "Node.js 笔记：模块、事件循环与流处理"
+published: 2026-01-15
+description: "Node.js 模块机制、异步模型、流与进程、Web 服务开发与测试。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "Node.js"
+  - "事件循环"
+  - "流"
+  - "工程化"
+category: "前端与全栈"
 ---
+
 > > 推荐[[Node.js]]与[[TypeScript]]同步学习。TS 的类型系统在后端的价值（API 契约、数据库映射、配置校验）只有在 Node 上下文中才能体会。脱离 Node 学 TS 会变成"类型体操训练"，与实际工程脱节。
 ### 一、核心基础与异步模型
 

@@ -1,11 +1,15 @@
 ---
-title: 010-TypeScript
-published: 2026-01-01
-description: TypeScript 学习笔记：类型系统、泛型、类型收窄、模块与工程配置。
+title: "TypeScript 笔记：类型系统、泛型与工程配置"
+published: 2026-01-20
+description: "TypeScript 基础类型、高级类型编程、类型收窄、模块与工程配置。"
 tags:
-  - 主线
-category: 全栈开发基础
+  - "TypeScript"
+  - "类型系统"
+  - "泛型"
+  - "工程化"
+category: "前端与全栈"
 ---
+
 ### 一、基础类型系统与工程化入门
 
 > **阶段目标**：掌握 TypeScript 日常开发中最高频使用的类型标注能力，理解 TS 编译器的核心工作机制，能够独立完成一个 JS 项目的 TS 迁移或从零搭建 TS 工程。本阶段内容覆盖约 80% 的业务场景类型需求。
