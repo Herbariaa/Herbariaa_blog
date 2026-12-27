@@ -115,8 +115,11 @@ category: 项目复盘
 | 文档 / 媒体解析 | Any2MD（原 Word2MD）：DOCX / PDF / 图片 / 音频 / 视频 → Markdown，在线服务 + 本地安装包 | 已上线，有测试；在线 OCR 可用，音视频建议使用本地安装包 |
 | CUDA 数值加速 | ai-prod-bench `cuda/`：RTX 3070 8GB 实测 CPU 412.17 ms → CUDA 5.905 ms（69.80×），`max_abs_diff` 4.17e-6 | 已实测（RTX 3070，sm_86） |
 | TensorRT FP16 | ai-prod-bench `tensorrt/`：RTX 3070 8GB 实测 FP32/FP16 p50 ≈0.0225 ms，AUC 0.890829，latency_speedup 1.0014× | 已实测（RTX 3070，sm_86） |
-| vLLM 服务、LoRA/QLoRA、OCR/版面解析 | 目前主要是公司项目经历与博客学习笔记 | **未开源生产代码，也没有公开实测数据** |
-| Elasticsearch、Milvus/FAISS、Kubernetes、Prometheus/Grafana | 博客学习笔记；公司项目中的使用经历 | **暂无独立可运行 demo** |
+| OCR / 文档解析 | Any2MD（原 Word2MD）：DOCX / PDF / 图片 OCR / 音频 / 视频 → Markdown | 已上线，有测试；在线 OCR 可用，音视频建议本地安装包 |
+| vLLM serving（TTFT / TPOT / 吞吐） | ai-prod-bench `serving/` benchmark harness + mock server 测试 | **RTX 3070 实测待运行**（Issue #6）；不预填数字 |
+| LoRA / QLoRA | finetune-lab：Qwen2.5-0.5B 的 4-bit QLoRA 配置、合成数据、训练/评测脚本与 5 个测试 | **RTX 3070 训练待运行**（Issue #1）；无公开训练结果 |
+| Spring Boot / MySQL / Redis | militai-gateway v0.1.0：工具注册表、调用记录（MySQL）、Redis/内存限流，Docker Compose + 4 个测试 | 已实现基础网关；工具代理、鉴权、Prometheus 仍是后续 Issue |
+| Milvus / Elasticsearch / Kubernetes / Prometheus/Grafana | docrag 已提供 FAISS 可选后端；其余目前主要是博客笔记与公司经历 | **Milvus / ES / K8s / Prometheus 暂无独立可运行 demo** |
 
 ## 复现入口
 

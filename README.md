@@ -8,6 +8,7 @@ Personal technical blog of **Chenglin Du ([Herbariaa](https://github.com/Herbari
 
 ## Featured posts
 
+- [补齐 vLLM / QLoRA / Spring Boot 网关：三个仓库的当前进度与边界](https://herbaria.blog/posts/408-vllm-qlora-gateway-progress/)
 - [Any2MD：把 Word、PDF、图片、音频、视频统一转成 Markdown](https://herbaria.blog/posts/407-any2md-multimodal-conversion/)
 - [四个开源项目的设计取舍、指标口径与边界](https://herbaria.blog/posts/406-project-design-notes/)
 - [CUDA 回测 15min→2min：把生产指标拆成可复现的 benchmark](https://herbaria.blog/posts/403-cuda-backtest-benchmark/)
