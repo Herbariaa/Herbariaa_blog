@@ -112,7 +112,7 @@ category: 项目复盘
 | RAG 检索 / 重排 | docrag（BM25、哈希向量、BGE、RRF、重排、FastAPI）与 ai-prod-bench `rag/` | 已实测，合成语料；评测集较小 |
 | C++ 数值优化 | invest-opt-engine（Python / C++ 双后端、KKT、对拍、回测） | 已实测，合成数据 |
 | Agent 工具调用护栏 | agent-guard（策略、审批、预算、重试、审计、离线 demo） | 已实测，确定性回放 |
-| Word 文档解析 | Word2MD（DOCX → Markdown，在线服务 + API） | 已上线，有测试 |
+| 文档 / 媒体解析 | Any2MD（原 Word2MD）：DOCX / PDF / 图片 / 音频 / 视频 → Markdown，在线服务 + 本地安装包 | 已上线，有测试；在线 OCR 可用，音视频建议使用本地安装包 |
 | CUDA 数值加速 | ai-prod-bench `cuda/`：RTX 3070 8GB 实测 CPU 412.17 ms → CUDA 5.905 ms（69.80×），`max_abs_diff` 4.17e-6 | 已实测（RTX 3070，sm_86） |
 | TensorRT FP16 | ai-prod-bench `tensorrt/`：RTX 3070 8GB 实测 FP32/FP16 p50 ≈0.0225 ms，AUC 0.890829，latency_speedup 1.0014× | 已实测（RTX 3070，sm_86） |
 | vLLM 服务、LoRA/QLoRA、OCR/版面解析 | 目前主要是公司项目经历与博客学习笔记 | **未开源生产代码，也没有公开实测数据** |
