@@ -1,7 +1,7 @@
 ---
 title: CUDA 回测 15min→2min：把生产指标拆成可复现的 benchmark
 published: 2026-12-27
-description: 一次批量资产回测从 15min 到 2min 的生产结果，以及如何用合成负载复现 fused kernel、合并访存和数值对拍；公开仓库明确区分生产结果与合成 benchmark，GPU 结果待补齐。
+description: 一次批量资产回测从 15min 到 2min 的生产结果，以及如何用合成负载复现 fused kernel、合并访存和数值对拍；公开仓库在 RTX 3070 上实测了 CPU/CUDA 对比，并与生产结果分开记录。
 tags:
   - CUDA
   - 推理加速
@@ -53,9 +53,15 @@ for (int t = 0; t < n_days; ++t) {
 
 ## 公开仓库实际跑出了什么
 
-我当前机器是 Apple M4 Pro，没有 NVIDIA GPU。所以仓库里 checked-in 的结果只有 CPU 参考路径：`100,000 × 2,520 × 4` 的单线程 C++ 参考实现，5 次中位数 **257.48ms**；`results/cuda_cpu_full.json` 里 `"cuda": null`，`speedup_e2e` 也是 `null`。
+我当前机器是 Apple M4 Pro，没有 NVIDIA GPU，所以仓库里最早只有 CPU 参考路径：`100,000 × 2,520 × 4` 的单线程 C++ 参考实现，5 次中位数 **257.48ms**；`results/cuda_cpu_full.json` 里 `"cuda": null`。后来协作者 [linox1953](https://github.com/linox1953) 在 RTX 3070 8GB（`sm_86`）上运行了同一套 harness，结果已提交到 `results/cuda_results.json`（PR #5）。
 
-当前没有写入 GPU 数字，是因为开发机没有 NVIDIA GPU，CUDA 路径尚未实际运行。仓库里已包含 CUDA kernel、host wrapper、pinned memory/async copy、Makefile 和 benchmark 脚本；在 4090 上执行：
+RTX 3070 实测（CUDA 12.8.61，驱动 595.112.07，5 次中位数）：
+
+| CPU 中位 | CUDA 中位 | speedup | max_abs_diff |
+| ---: | ---: | ---: | ---: |
+| 412.17 ms | 5.905 ms | 69.80× | 4.17e-6 |
+
+这个 **69.80× 是合成负载下单线程 C++ CPU 参考与 CUDA kernel 的对比**，不能当成生产 RTX 4090 的 7.5×：两者的数据量、CPU 基线和 H2D 传输量都不同。仓库同时保留 `results/cuda_cpu_full.json`（M4 Pro，CPU-only）和 `results/cuda_results.json`（RTX 3070）两份记录；复现步骤见 README 与 `docs/RTX3070_RUNBOOK.md`。在 4090 上执行：
 
 ```bash
 make -C cuda cuda                 # 默认 ARCH=sm_89

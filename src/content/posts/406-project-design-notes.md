@@ -19,7 +19,7 @@ category: 项目复盘
 | docrag | 中文文档 RAG 检索与引用 | 结构感知分块 + BM25/向量 RRF + 可替换重排；默认离线 | 改写集 BGE 混合 R@1 0.5833→0.9167、MRR 0.7500→0.9444（对比哈希混合） | 评测集仅 12 / 26 条；答案级评测未完成 |
 | invest-opt-engine | 带箱约束的均值-方差优化 | 精确投影 + FISTA；Python/C++ 同构实现，用 KKT 残差与随机问题对拍 | 示例 6 次迭代收敛；60 组随机问题权重最大差 2.22e-16、KKT < 1e-9；示例中位耗时 1.310→0.204 ms | 只支持预算+箱约束；回测是简化模型 |
 | agent-guard | 工具调用型 Agent 的运行时边界 | 策略、审批、预算、重试、审计放在模型之外；写操作默认不重试 | 拒绝/通过审批两条路径：steps=7，tool_calls=7/8，outbox=0/1；外部登记接口 3 次尝试 | 无强制超时；幂等键、异步运行时未实现 |
-| ai-prod-bench | 把生产指标拆成可复现的合成 benchmark | 生产结果与合成结果严格分开；没有 GPU 就不填 GPU 数字 | RAG：200 查询/400 chunk，Recall@5 0.850→0.955，+0.070（95% CI 0.035–0.110），p=0.00052；CUDA CPU 参考 257.48 ms；ONNX FP32 AUC 0.8908 | CUDA/TensorRT GPU 路径待 4090 验证；合成数据不能复现生产绝对值 |
+| ai-prod-bench | 把生产指标拆成可复现的合成 benchmark | 生产结果与合成结果严格分开；GPU 结果由真实运行补齐 | RAG：200 查询/400 chunk，Recall@5 0.850→0.955，+0.070（95% CI 0.035–0.110），p=0.00052；CUDA（RTX 3070）：CPU 412.17 ms → CUDA 5.905 ms（69.80×），max_abs_diff 4.17e-6；TensorRT（RTX 3070）：FP32/FP16 p50≈0.0225 ms，AUC 0.890829，latency_speedup 1.0014× | 3070 合成结果与 4090 生产参考不同口径；合成数据不能复现生产绝对值 |
 
 ## docrag
 
@@ -88,18 +88,18 @@ category: 项目复盘
 
 - 生产指标来自公司项目，代码、模型和数据不能公开；但测量方法可以公开。仓库用合成负载提供同方法的 benchmark，并把“生产结果”和“合成结果”分开写，绝不把合成数字当成生产数字。
 - CUDA：CPU 参考实现与 CUDA kernel 使用同一套输入与指标（期末价值、最大回撤、年化波动率），并做数值对拍。
-- TensorRT：训练 64→128→64→1 的合成风险 MLP，导出 ONNX，记录 FP32 基线与 ONNX Runtime 误差；TensorRT FP16 引擎与延迟/ AUC 回归在有 GPU 时运行。
+- TensorRT：训练 64→128→64→1 的合成风险 MLP，导出 ONNX，记录 FP32 基线与 ONNX Runtime 误差；TensorRT FP32/FP16 引擎、延迟与 AUC 回归已在 RTX 3070 上运行。
 - RAG：200 条合成查询 / 400 chunks，对比 BM25、BGE 向量、RRF 混合与 bge-reranker，并用配对 bootstrap CI 与 McNemar 检验避免只看单点均值。
 
 **指标怎么来**
 
 - RAG（M4 Pro，MPS）：BM25 Recall@5 0.850 → Hybrid + Rerank 0.955；配对差异 +0.070，95% CI [0.035, 0.110]，McNemar p=0.00052（1 条丢失、15 条新增）；重排 P50 约 95.8 ms。
-- CUDA（CPU 参考）：100,000 资产 × 2,520 天 × 4 因子，单线程 C++ 中位数 257.48 ms；`cuda` 字段为 `null`。
-- TensorRT（ONNX 基线）：FP32 AUC 0.8908，ONNX Runtime 最大绝对误差 1.19e-7；没有 TensorRT 延迟数字。
+- CUDA（RTX 3070 8GB，sm_86，CUDA 12.8.61）：100,000 资产 × 2,520 天 × 4 因子，CPU 中位 412.17 ms → CUDA 中位 5.905 ms，speedup 69.80×，`max_abs_diff` 4.17e-6；M4 Pro 的 CPU-only 参考仍保留为 257.48 ms（`cuda: null`）。
+- TensorRT（RTX 3070 8GB，TensorRT 10.13.3.9）：FP32/FP16 p50 分别 0.02256 / 0.022528 ms，AUC 均为 0.890829，`latency_speedup` 1.0014×；小模型 batch=32 主要受 launch 开销影响，FP16 几乎没有延迟收益，不能等同于生产 8.5→4.2 ms。
 
 **已知限制与后续工作**
 
-- 当前机器没有 NVIDIA GPU，CUDA/TensorRT 的 GPU 结果还没跑；需要一张 4090 按脚本补齐，不能编数字。
+- GPU 结果已在 RTX 3070（sm_86）上实测（PR #5 by @linox1953）；生产同款的 RTX 4090 24GB 结果尚未复现（Issue #1 保留），3070 与 4090 的数字不能直接等同。
 - RAG 是合成语料，绝对分数与生产不同；能迁移的是评测协议和结论方向。
 - 还没有 vLLM 服务层压测（TTFT/TPOT/吞吐），已列为 Issue。
 
@@ -113,8 +113,8 @@ category: 项目复盘
 | C++ 数值优化 | invest-opt-engine（Python / C++ 双后端、KKT、对拍、回测） | 已实测，合成数据 |
 | Agent 工具调用护栏 | agent-guard（策略、审批、预算、重试、审计、离线 demo） | 已实测，确定性回放 |
 | Word 文档解析 | Word2MD（DOCX → Markdown，在线服务 + API） | 已上线，有测试 |
-| CUDA 数值加速 | ai-prod-bench `cuda/`：CPU 参考路径已跑；CUDA kernel 与脚本已提交 | **GPU 路径待运行**（`cuda: null`） |
-| TensorRT FP16 | ai-prod-bench `tensorrt/`：ONNX 导出与 FP32 基线已跑；TensorRT 脚本已提交 | **GPU 路径待运行**（未包含 TensorRT 延迟数字） |
+| CUDA 数值加速 | ai-prod-bench `cuda/`：RTX 3070 8GB 实测 CPU 412.17 ms → CUDA 5.905 ms（69.80×），`max_abs_diff` 4.17e-6 | 已实测（RTX 3070，sm_86） |
+| TensorRT FP16 | ai-prod-bench `tensorrt/`：RTX 3070 8GB 实测 FP32/FP16 p50 ≈0.0225 ms，AUC 0.890829，latency_speedup 1.0014× | 已实测（RTX 3070，sm_86） |
 | vLLM 服务、LoRA/QLoRA、OCR/版面解析 | 目前主要是公司项目经历与博客学习笔记 | **未开源生产代码，也没有公开实测数据** |
 | Elasticsearch、Milvus/FAISS、Kubernetes、Prometheus/Grafana | 博客学习笔记；公司项目中的使用经历 | **暂无独立可运行 demo** |
 

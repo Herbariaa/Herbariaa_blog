@@ -12,7 +12,7 @@ pinned: true
 
 生产上给风险评分 MLP 做 TensorRT FP16 时，除了延迟，还需要确认**延迟下降后模型的排序能力是否保持**。结果是：batch=32 下单次推理从 8.5ms 降到 4.2ms，同测试集 AUC 从 0.892 变为 0.891。这个 0.001 的绝对下降可以接受，但它必须被测量，而不是被假设。
 
-公开复现放在 [Herbariaa/ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench) 的 `tensorrt/` 目录。与上一篇 CUDA 相同，生产数字来自公司环境；公开仓库使用合成模型复现同一套方法，当前未包含 TensorRT GPU 延迟数据。
+公开复现放在 [Herbariaa/ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench) 的 `tensorrt/` 目录。与上一篇 CUDA 相同，生产数字来自公司环境；公开仓库使用合成模型复现同一套方法，并已在 RTX 3070 上实测 FP32/FP16。
 
 ## 生产结果的口径
 
@@ -45,7 +45,14 @@ python -m prodbench.tensorrt.benchmark \
   --config configs/tensorrt.json --out results/tensorrt_results.json
 ```
 
-我当前机器没有 NVIDIA GPU，所以仓库里 checked-in 的是 `results/tensorrt_export_metrics.json`：只有 ONNX FP32 的 AUC 和对拍误差，**没有 TensorRT 延迟**。`results/tensorrt_results.json` 由 4090 上的脚本生成，仓库不会提前写一个没跑过的 4.2ms。
+我当前机器没有 NVIDIA GPU，所以仓库里最早 checked-in 的是 `results/tensorrt_export_metrics.json`：只有 ONNX FP32 的 AUC 和对拍误差。后来协作者 [linox1953](https://github.com/linox1953) 在 RTX 3070 8GB（`sm_86`）上运行了 TensorRT 脚本，结果已提交到 `results/tensorrt_results.json`（PR #5，TensorRT 10.13.3.9，PyTorch 2.11.0+cu128）：
+
+| 精度 | AUC | p50 延迟 | p95 延迟 |
+| --- | ---: | ---: | ---: |
+| FP32 | 0.890829 | 0.02256 ms | 0.02867 ms |
+| FP16 | 0.890829 | 0.022528 ms | 0.02992 ms |
+
+`auc_delta` 为 0.0，`latency_speedup` 为 1.0014×。这个合成 MLP 很小（64→128→64→1）、batch=32，耗时主要受 kernel launch 与事件计时开销影响，因此 FP16 几乎没有带来延迟变化；它说明不了更大模型或更大 batch 的情况，也不代表生产 8.5ms→4.2ms 的结果。
 
 ## 为什么 FP16 可能掉点
 
@@ -64,7 +71,7 @@ FP16 的尾数位比 FP32 少，矩阵乘、累加和激活都可能引入舍入
 | 模型 | 公司风险评分 MLP，64 维输入 | 64→128→64→1 合成 MLP |
 | 数据 | 公司测试集 | 20,000 条合成样本，4,000 条测试 |
 | 精度 | FP32 → FP16 | FP32 → FP16 |
-| 指标 | 8.5ms→4.2ms，AUC 0.892→0.891 | AUC 0.8908（FP32）；TensorRT 延迟需 GPU 跑 |
+| 指标 | 8.5ms→4.2ms，AUC 0.892→0.891 | RTX 3070：FP32 p50 0.02256 ms / FP16 p50 0.022528 ms；AUC 均为 0.890829；latency_speedup 1.0014× |
 | 能复现什么 | — | ONNX 导出、动态 batch、FP16 engine、CUDA event 计时、AUC 回归协议 |
 
 合成 AUC 0.8908 和生产的 0.892 很接近，但这是巧合，不是调参调出来的“复现”。合成模型只用于验证协议：如果连 ONNX 对拍都过不了，后面比较 TensorRT 的 0.001 就没有意义。
