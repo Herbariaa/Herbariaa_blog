@@ -1,7 +1,7 @@
 ---
 title: 四个开源项目的设计取舍、指标口径与边界
 published: 2026-12-27
-description: 把 docrag、invest-opt-engine、agent-guard 和 ai-prod-bench 的设计理由、指标来源与已知边界集中在一处，方便回顾与核对。
+description: 整理 docrag、invest-opt-engine、agent-guard 和 ai-prod-bench 的设计理由、指标来源与已知限制。
 tags:
   - 项目复盘
   - 设计取舍
@@ -10,11 +10,11 @@ tags:
 category: 项目复盘
 ---
 
-这几个项目最初的公开版本集中在 2026-12-26 发布，之后按 Issue / PR 的方式继续迭代。这篇说明把每个项目“为什么这样设计、指标怎么来、还没做好什么”集中写清楚，方便自己回顾，也方便读者核对。它不是使用教程，具体运行方式见各仓库 README。
+这几个项目最初的公开版本于 2026-12-26 发布，之后按 Issue / PR 的方式继续迭代。这篇说明整理每个项目的设计理由、指标来源与已知限制；具体运行方式见各仓库 README。
 
 ## 快速对照
 
-| 项目 | 解决的问题 | 核心取舍 | 关键指标（公开可复现） | 主要边界 |
+| 项目 | 解决的问题 | 核心取舍 | 关键指标（公开可复现） | 主要限制 |
 | --- | --- | --- | --- | --- |
 | docrag | 中文文档 RAG 检索与引用 | 结构感知分块 + BM25/向量 RRF + 可替换重排；默认离线 | 改写集 BGE 混合 R@1 0.5833→0.9167、MRR 0.7500→0.9444（对比哈希混合） | 评测集仅 12 / 26 条；答案级评测未完成 |
 | invest-opt-engine | 带箱约束的均值-方差优化 | 精确投影 + FISTA；Python/C++ 同构实现，用 KKT 残差与随机问题对拍 | 示例 6 次迭代收敛；60 组随机问题权重最大差 2.22e-16、KKT < 1e-9；示例中位耗时 1.310→0.204 ms | 只支持预算+箱约束；回测是简化模型 |
@@ -36,7 +36,7 @@ category: 项目复盘
 - 离线基线：标准集各配置饱和（R@5 都是 1.0），只适合冒烟；改写集上哈希向量 R@3 只有 0.75，说明词面特征不懂同义改写。
 - 语义后端：改写集上 BGE 混合 R@1 从 0.5833 到 0.9167、MRR 从 0.7500 到 0.9444；`bge-reranker-base` 在这 12 条上没有提升（R@3 1.0→0.8333，约 581 ms），因此默认不启用。
 
-**还没做好 / 怎么回答追问**
+**已知限制与后续工作**
 
 - 评测集太小，不能下显著性结论；下一步是更大规模的标注集和答案级评测（引用正确率、拒答率、忠实度）。
 - 哈希向量不是语义模型；BGE 的结果也只在当前合成语料上，换真实文档要重跑。
@@ -56,7 +56,7 @@ category: 项目复盘
 - 双后端：60 组随机问题（2–19 资产）权重最大差 2.22e-16、KKT 残差最大 9.38e-10；示例中位求解耗时 Python 1.310 ms → C++ 0.204 ms（6.41×，仅适用于该小规模问题）。
 - 回测年化收益 19.37%、Sharpe 1.0663、最大回撤 16.48% 只是流程跑通的记录，不说明策略有效。
 
-**还没做好 / 怎么回答追问**
+**已知限制与后续工作**
 
 - 没有行业/因子暴露和换手约束；下一步接 OSQP/Clarabel 做对照，或扩展投影算子。
 - 协方差收缩是向对角线目标，不是完整 Ledoit-Wolf；回测未建模滑点、冲击成本、整手和税费。
@@ -76,7 +76,7 @@ category: 项目复盘
 - 离线 demo 的固定流程：3 次证据检索 + 1 次指标读取 + 1 次会前两次超时的外部登记查询 + 1 次 `send_memo` 审批。
 - 默认拒绝：steps=7、tool_calls=7、outbox=0；审批通过：steps=7、tool_calls=8、outbox=1、message_id=MSG-001；`query_registry` 的 3 次尝试 seq 为 19/21/23。
 
-**还没做好 / 怎么回答追问**
+**已知限制与后续工作**
 
 - `max_seconds` 只在步骤/尝试前检查，不能抢占式中断阻塞工具；需要异步运行时或子进程隔离。
 - 没有幂等键存储、分布式预算、持久化审批队列；这些已开 Issue 作为后续任务。
@@ -97,17 +97,32 @@ category: 项目复盘
 - CUDA（CPU 参考）：100,000 资产 × 2,520 天 × 4 因子，单线程 C++ 中位数 257.48 ms；`cuda` 字段为 `null`。
 - TensorRT（ONNX 基线）：FP32 AUC 0.8908，ONNX Runtime 最大绝对误差 1.19e-7；没有 TensorRT 延迟数字。
 
-**还没做好 / 怎么回答追问**
+**已知限制与后续工作**
 
 - 当前机器没有 NVIDIA GPU，CUDA/TensorRT 的 GPU 结果还没跑；需要一张 4090 按脚本补齐，不能编数字。
 - RAG 是合成语料，绝对分数与生产不同；能迁移的是评测协议和结论方向。
 - 还没有 vLLM 服务层压测（TTFT/TPOT/吞吐），已列为 Issue。
 
-## 怎么核对
+## 公开证据边界
+
+下面这张表区分「已有公开实测」「仅有生产经历」「待补实验」，避免把公司经历、学习笔记和公开 benchmark 混在一起：
+
+| 方向 | 公开仓库中的证据 | 状态 |
+| --- | --- | --- |
+| RAG 检索 / 重排 | docrag（BM25、哈希向量、BGE、RRF、重排、FastAPI）与 ai-prod-bench `rag/` | 已实测，合成语料；评测集较小 |
+| C++ 数值优化 | invest-opt-engine（Python / C++ 双后端、KKT、对拍、回测） | 已实测，合成数据 |
+| Agent 工具调用护栏 | agent-guard（策略、审批、预算、重试、审计、离线 demo） | 已实测，确定性回放 |
+| Word 文档解析 | Word2MD（DOCX → Markdown，在线服务 + API） | 已上线，有测试 |
+| CUDA 数值加速 | ai-prod-bench `cuda/`：CPU 参考路径已跑；CUDA kernel 与脚本已提交 | **GPU 路径待运行**（`cuda: null`） |
+| TensorRT FP16 | ai-prod-bench `tensorrt/`：ONNX 导出与 FP32 基线已跑；TensorRT 脚本已提交 | **GPU 路径待运行**（未包含 TensorRT 延迟数字） |
+| vLLM 服务、LoRA/QLoRA、OCR/版面解析 | 目前主要是公司项目经历与博客学习笔记 | **未开源生产代码，也没有公开实测数据** |
+| Elasticsearch、Milvus/FAISS、Kubernetes、Prometheus/Grafana | 博客学习笔记；公司项目中的使用经历 | **暂无独立可运行 demo** |
+
+## 复现入口
 
 - docrag：`pip install -e ".[dev]" && pytest`；BGE 对比需 `pip install -e ".[neural]"`，命令与原始 JSON 见 README。
 - invest-opt-engine：`make && pytest && python examples/demo.py`。
 - agent-guard：`pytest`，以及 `python examples/due_diligence_demo.py --approve-send`。
 - ai-prod-bench：`pytest`，`python -m prodbench.rag.evaluate --config configs/rag.json --out results/rag_results.json`；GPU 脚本见 `scripts/run_gpu.sh`。
 
-这些项目的共同原则是：**把可验证的部分公开，把做不到的部分写清楚**。后续改动会以 Issue 和 PR 的形式继续记录在仓库里。
+这些项目只公开可复现的部分；未完成或无法公开的内容会在各仓库的 README 与 Issue 中说明。

@@ -10,7 +10,7 @@ category: 项目复盘
 pinned: true
 ---
 
-最容易引起追问的一条结果，是“10 万级资产回测从 15min 降到 2min”。这个数字来自公司项目，代码和数据不能公开；但**为什么能快、怎么测、怎么证明没算错**可以公开。我把这部分拆成了一个合成 benchmark：[Herbariaa/ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench)。
+一个比较有代表性的生产结果，是“10 万级资产回测从 15min 降到 2min”。这个数字来自公司项目，代码和数据不能公开；但**为什么能快、怎么测、怎么证明没算错**可以公开。我把这部分拆成了一个合成 benchmark：[Herbariaa/ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench)。
 
 > **先说口径**：15min→2min（7.5×）、峰值显存 18GB→9GB、相对误差 <1e-6 是生产环境结果；公开仓库是**同方法的合成负载**，不是公司 workload 的复制品。本文不把生产数字写成公开 benchmark 的实测结果。
 
@@ -55,7 +55,7 @@ for (int t = 0; t < n_days; ++t) {
 
 我当前机器是 Apple M4 Pro，没有 NVIDIA GPU。所以仓库里 checked-in 的结果只有 CPU 参考路径：`100,000 × 2,520 × 4` 的单线程 C++ 参考实现，5 次中位数 **257.48ms**；`results/cuda_cpu_full.json` 里 `"cuda": null`，`speedup_e2e` 也是 `null`。
 
-这不是“没做完”，而是不想写一个没跑过的 GPU 数字。仓库里 CUDA kernel、host wrapper、pinned memory/async copy、Makefile 和 benchmark 脚本都在；在 4090 上执行：
+当前没有写入 GPU 数字，是因为开发机没有 NVIDIA GPU，CUDA 路径尚未实际运行。仓库里已包含 CUDA kernel、host wrapper、pinned memory/async copy、Makefile 和 benchmark 脚本；在 4090 上执行：
 
 ```bash
 make -C cuda cuda                 # 默认 ARCH=sm_89
@@ -78,7 +78,7 @@ python -m prodbench.cuda.benchmark \
 | 合成 benchmark | kernel 路径、正确性对拍、CPU 基线可复现 | 合成 speedup 等于生产 speedup |
 | 优化手段 | fused kernel、合并访存、寄存器复用、异步拷贝 | 每个手段单独贡献了多少倍 |
 
-## 几个容易被追问的细节
+## 几个实现细节问题
 
 **“为什么 GPU 能快 7 倍？”** 先讲瓶颈：CPU 版本是逐资产的长循环，计算密度低；GPU 把资产维并行，warp 内访存连续，三个指标共享一趟循环，少了中间结果落盘。再讲边界：如果数据量太小、H2D 占比太高，GPU 可能反而慢。
 
@@ -93,4 +93,4 @@ python -m prodbench.cuda.benchmark \
 - CUDA 目录：[cuda/README.md](https://github.com/Herbariaa/ai-prod-bench/blob/master/cuda/README.md)
 - 相关文章：[TensorRT FP16 延迟减半，AUC 只降 0.001](/posts/404-tensorrt-fp16-accuracy-regression/)、[RAG Recall@5 0.72→0.86](/posts/405-rag-recall-evaluation/)
 
-一句话总结：**生产数字是结果，公开 benchmark 是方法；两者要分开写，才经得起追问。**
+小结：生产数字是结果，公开 benchmark 是方法；两者分开记录，便于核对测量口径。
