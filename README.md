@@ -21,7 +21,11 @@ Personal technical blog of **Chenglin Du ([Herbariaa](https://github.com/Herbari
 - **项目复盘** — design decisions, measured results and known limits behind [docrag](https://github.com/Herbariaa/docrag), [invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine), [agent-guard](https://github.com/Herbariaa/agent-guard) and [ai-prod-bench](https://github.com/Herbariaa/ai-prod-bench).
 - **工程笔记** — study notes on Linux, Python, databases, PyTorch, LLM serving and agent frameworks.
 
-All benchmark numbers are measured locally with reproduction commands in the posts; synthetic demo data is labelled as such.
+Public benchmark numbers include reproduction commands; production reference numbers from company projects are labelled separately from synthetic results, and synthetic demo data is labelled as such.
+
+## 关于笔记时间
+
+部分学习笔记的 `published` 时间按本地 Obsidian 笔记库的写作/整理时间填写；2026-12 对旧笔记的标题、标签、分类和日期做过一次统一整理，并补充了新的学习笔记。项目复盘与 benchmark 文章按实际发布时间记录。
 
 ## Stack
 
