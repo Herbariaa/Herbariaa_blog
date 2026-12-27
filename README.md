@@ -8,6 +8,7 @@ Personal technical blog of **Chenglin Du ([Herbariaa](https://github.com/Herbari
 
 ## Featured posts
 
+- [四个开源项目的设计取舍、指标口径与边界](https://herbaria.blog/posts/406-project-design-notes/)
 - [CUDA 回测 15min→2min：把生产指标拆成可复现的 benchmark](https://herbaria.blog/posts/403-cuda-backtest-benchmark/)
 - [TensorRT FP16 延迟减半，AUC 只降 0.001：精度回归怎么做](https://herbaria.blog/posts/404-tensorrt-fp16-accuracy-regression/)
 - [RAG Recall@5 0.72→0.86：200 条评测集、重排收益与失败分析](https://herbaria.blog/posts/405-rag-recall-evaluation/)

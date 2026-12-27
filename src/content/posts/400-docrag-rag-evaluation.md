@@ -1,6 +1,7 @@
 ---
 title: 一个可评测的中文 RAG 实现：分块、RRF 与重排
 published: 2026-12-26
+updated: 2026-12-27
 description: docrag 的实现记录：结构感知分块、BM25 与哈希向量 RRF 融合、词面重排和引用式回答，以及在 8 篇合成文档、38 条查询上的检索评测结果。
 tags:
   - RAG
@@ -114,4 +115,28 @@ docrag eval --eval-set data/eval_set_hard.jsonl
 
 - 源码、评测集和原始结果：[Herbariaa/docrag](https://github.com/Herbariaa/docrag)
 - 命令行示例：`docrag ask --corpus data/corpus "最大回撤如何计算？"`；也可以启动 `uvicorn docrag.api:app` 后调用 `/v1/qa`
-- 后续计划：BGE / bge-reranker 对比；答案级评测（引用正确率、拒答率）；FAISS / Milvus 适配；PDF 版面解析
+- 后续计划：答案级评测（引用正确率、拒答率）；FAISS / Milvus 适配；PDF 版面解析（BGE 对比已在 v0.2.0 完成，见下文）
+
+## 2026-12-27 更新：接入 BGE 与 cross-encoder 的 A/B 结果
+
+v0.2.0 增加了可选的语义检索后端：`BAAI/bge-small-zh-v1.5` 向量与 `BAAI/bge-reranker-base` 重排器，通过 `--embedder bge-small --reranker bge-base --device mps` 启用。离线哈希基线保持不变，原始结果写入 `eval/results_bge_*.json`。
+
+改写集（12 条，M4 Pro / MPS）：
+
+| 配置 | Recall@1 | Recall@3 | Recall@5 | MRR | 平均检索耗时 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 0.5833 | 1.0000 | 1.0000 | 0.7639 | 0.048 ms |
+| 哈希向量 | 0.4167 | 0.7500 | 0.8333 | 0.5903 | 0.039 ms |
+| 哈希混合（RRF） | 0.5833 | 0.8333 | 1.0000 | 0.7500 | 0.080 ms |
+| 哈希混合 + 词面重排 | 0.5833 | 0.9167 | 1.0000 | 0.7569 | 1.288 ms |
+| BGE 向量 | 0.6667 | 0.9167 | 0.9167 | 0.7778 | 34.573 ms |
+| **BGE 混合（RRF）** | **0.9167** | **1.0000** | **1.0000** | **0.9444** | 6.815 ms |
+| BGE 混合 + bge-reranker-base | 0.7500 | 0.8333 | 0.9167 | 0.8125 | 581.350 ms |
+
+标准集（26 条）上，BGE 向量 R@1 为 0.9231、MRR 为 0.9551；BGE 混合与 BM25 同为 R@1 0.9615、MRR 0.9808；加入 cross-encoder 后指标不变、耗时约 273 ms。
+
+几点结论：
+
+1. 改写集上 BGE 混合检索把 Recall@1 从 0.5833 提到 0.9167，MRR 从 0.7500 提到 0.9444。标准集本身已饱和，无法体现语义检索的优势。
+2. `bge-reranker-base` 在这 12 条合成查询上没有提升：Recall@3 从 1.0000 降到 0.8333，Recall@5 从 1.0000 降到 0.9167，平均耗时约 581 ms。因此默认仍保留词面重排；cross-encoder 是否启用，需要更大、更接近真实文档的评测集再决定。
+3. 样本只有 12 / 26 条，耗时包含首次模型加载与 MPS 预热，以上数字仅作方向性参考，不能做显著性结论。
