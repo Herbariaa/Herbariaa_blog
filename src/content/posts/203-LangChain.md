@@ -1,6 +1,7 @@
 ---
 title: "LangChain 笔记：模型抽象、链与工具调用"
 published: 2026-06-15
+updated: 2026-12-28
 description: "LangChain 核心抽象、模型交互、提示词模板、链与工具调用、检索封装及工程取舍。"
 tags:
   - "LangChain"
@@ -697,3 +698,17 @@ flowchart LR
 |**文档沉淀**|README 说明运行方式|包含架构图、评估 Rubric、Prompt 版本变更记录|
 
 > **💡 终极建议：构建个人作品集** 不要将练习停留在本地文件夹。选择 1-2 个完成度最高的练习，完善文档、补充测试、部署为可访问的 Demo（如 Streamlit Cloud / Hugging Face Spaces），并发布到 GitHub。一个有评估数据、有追踪截图、有失败复盘的 LangChain 项目，远比简历上“熟悉 LangChain”更有说服力。在完成所有练习后，你将不再是一个框架的使用者，而是一个具备独立交付能力的 LLM 应用工程师。
+### 六、课程增补：LangChain v1 与生产级组件
+
+> 本节为课程内容增补，与上文 0.x 时代的通用体系互补。v1 是一次大版本重构，旧写法需按新文档迁移。完整内容见 LangChain-v1新特性与高级组件。
+
+- **标准入口 `create_agent`**：`create_agent(model, tools, system_prompt, context_schema, middleware)`，默认构建 ReAct 风格 Agent，底层由 LangGraph 驱动；消息自动追加到 `state["messages"]`。
+- **核心组件**：Messages（System/Human/AI/Tool）、`@tool`（函数名 + docstring + 类型注解即工具描述）、Runtime Context（`context_schema` 注入数据库连接/租户等依赖）、Structured Output（Pydantic/TypedDict/JSON Schema）、Streaming（`values / messages / updates / custom`）。
+- **Middleware**：v1 的关键扩展点，可拦截模型调用、工具调用与生命周期，实现动态提示、权限护栏、HITL 审批、摘要压缩、日志追踪、动态工具与重试。
+- **记忆**：`checkpointer` + `thread_id` 实现短期记忆（`InMemorySaver` 开发、Postgres/Redis 生产）；`thread_id` 按用户/会话生成；Store 提供跨线程长期记忆。
+- **MCP**：通过 MCP Client 连接 Server，`get_tools()` 获取工具后直接传给 `create_agent`；多 Server 工具合并，模型按描述自行选择。
+- **HITL**：敏感工具前 `interrupt(...)` 暂停，`Command(resume=...)` 恢复；支持同意 / 拒绝 / 编辑参数。
+- **多 Agent**：工具调用型、Handoffs、Supervisor（主管分派专家再汇总）；不要一开始就上复杂多 Agent。
+- **排错顺序**：模型是否选对工具 → 参数是否正确 → 工具返回是否正确 → 最终回答是否遵循上下文。
+
+相关笔记：LangChain-v1新特性与高级组件、ChatModel与Memory、Tools与Agent、Embedding与向量库、RAG、LangGraph。
