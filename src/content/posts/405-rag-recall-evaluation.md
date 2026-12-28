@@ -1,6 +1,7 @@
 ---
 title: RAG Recall@5 0.72→0.86：200 条评测集、重排收益与失败分析
 published: 2026-12-27
+updated: 2026-12-28
 description: 生产 RAG 在 200 条人工标注集上 Recall@5 从 0.72 提升到 0.86；公开仓库用 200 条合成查询、400 个 chunk 复现评测协议、配对置信区间和延迟代价。
 tags:
   - RAG
@@ -96,6 +97,18 @@ python scripts/plot_rag.py
 ```
 
 结果文件 `results/rag_results.json` 里有逐查询的 rank、hit@K、MRR、nDCG、延迟，以及配对 bootstrap 和 McNemar 的原始字段。模型和语料都会变化，但评测协议应该保持固定。
+
+## 不加载模型，离线重算统计
+
+前面那些置信区间和 p 值最早是评测脚本 `evaluate.py` 在跑完模型后顺手算出来的，想单独复核就要重新加载 embedding 和 reranker。v0.3.0 把统计部分拆成了一个独立 CLI，只读逐查询结果：
+
+```bash
+prodbench-rag-report --input results/rag_results.json --out-dir reports
+```
+
+它按 `query_id` 对齐基线和候选的逐查询行，重算四个配置的 Recall@1/3/5、MRR、nDCG@5，并给出 Recall@K 的配对差值、2000 次 bootstrap 的 95% 百分位置信区间、A 独有命中 / B 独有命中 / 不一致对数量以及双侧精确 McNemar p 值，输出 Markdown 表格和 JSON 两份文件。默认基线是 `hybrid`、候选是 `hybrid_rerank`、指标是 Recall@5、随机种子 20261227——**重算结果与仓库里 `rag_results.json` 的每个指标和配对统计逐值相等**（+0.070，95% CI [0.035, 0.110]，A-only 1 / B-only 15，p = 0.000518798828125），仓库里有一个直接对 committed 结果做相等断言的测试。想比较别的配置可以用 `--baseline` / `--candidate`，想换指标用 `--k 1` 或 `--k 3`。
+
+输入不完整时它不会悄悄给出一个数：query_id 缺失、重复、两边数量不一致，或者 hit 值不是 0/1（McNemar 需要二值结果），都会直接报错退出。这样它既能在 CI 里当回归检查，也方便审稿时只读一个 JSON 就复核统计。
 
 ## 下一步
 
