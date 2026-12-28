@@ -1,7 +1,8 @@
 ---
 title: 用 Python 和 C++ 实现带约束的均值-方差优化
 published: 2026-12-26
-description: invest-opt-engine 的实现记录：均值-方差 QP 的投影梯度求解、FISTA 自适应重启、Python 与 C++ 双实现对拍，以及示例数据和回测结果。
+updated: 2026-12-28
+description: invest-opt-engine 的实现记录：均值-方差 QP 的投影梯度求解、FISTA 自适应重启、Python 与 C++ 双实现对拍，以及 OSQP / Clarabel 对比与回测结果。
 tags:
   - 数值优化
   - C++
@@ -114,7 +115,7 @@ median solve latency over 300 calls: python=1.310 ms, native=0.204 ms, speedup=6
 
 尚未完成的部分：
 
-- 行业或因子暴露约束、换手上限（需要替换投影算子，或接入 OSQP、Clarabel 做对照）；
+- 行业或因子暴露约束、换手上限（OSQP / Clarabel 对比已在 v0.2.0 完成，见下文）；
 - 热启动和 activity-set 精修，用于改善病态协方差下的收敛速度；
 - 批量或在线求解、增量协方差更新，替代当前 Python 层的回测算术循环；
 - 完整的 Ledoit-Wolf 常量相关目标，以及对厚尾、非同步交易的处理（当前使用向对角线收缩和高斯近似方差）。
@@ -123,4 +124,30 @@ median solve latency over 300 calls: python=1.310 ms, native=0.204 ms, speedup=6
 
 - 源码、测试与示例：[Herbariaa/invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine)
 - 本地运行：`make && pip install -e ".[dev]" && pytest && python examples/demo.py`
-- 23 个测试，覆盖投影、KKT 残差、边界条件、退化情形、协方差收缩、回测和 FastAPI 接口
+- 28 个测试，覆盖投影、KKT 残差、边界条件、退化情形、协方差收缩、回测、FastAPI 接口和 QP 求解器对比
+
+## 2026-12-28 更新：与 OSQP / Clarabel 的 60 题对比
+
+v0.2.0 新增了 `optengine/solver_benchmark.py` 与可选依赖 `[bench]`（osqp / clarabel / scipy），把同一组随机均值-方差 QP 交给 Python FISTA、C++ FISTA、OSQP 与 Clarabel 求解：
+
+```bash
+pip install -e ".[bench]"
+python -m optengine.solver_benchmark --problems 60 --repeats 3 \
+  --out results/qp_solver_benchmark.json
+```
+
+60 组问题、2–20 个资产、固定种子 `20261228`、随机风险厌恶系数；计时为单次「设置 + 求解」的中位数（重复 3 次，不做 warm start）。环境：Apple M4 Pro / Python 3.12.8 / numpy 2.5.5 / OSQP 1.1.3 / Clarabel 0.11.1 / SciPy 1.18.1。
+
+| 求解器 | 中位耗时 | 平均耗时 | P95 耗时 | 最大约束违反 | 最大 KKT 残差 | 最大目标值差 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python FISTA | 1.451 ms | 2.257 ms | 5.345 ms | 1.78e-15 | 4.04e-11 | 5.55e-16 |
+| C++ FISTA（native） | 0.325 ms | 0.357 ms | 0.584 ms | 1.11e-15 | 4.04e-11 | 0 |
+| OSQP | 0.395 ms | 0.437 ms | 0.618 ms | 2.22e-16 | 3.85e-17 | 4.44e-16 |
+| Clarabel | 0.183 ms | 0.194 ms | 0.302 ms | 1.87e-10 | 7.13e-07 | 5.51e-10 |
+
+结果说明：
+
+1. 在这个小规模问题上，C++ FISTA 与 OSQP 速度接近（中位数 0.325 vs 0.395 ms），Clarabel 更快（0.183 ms）；四者目标值差都在 1e-9 以内，说明求解的是同一个 QP。
+2. KKT 残差差异比目标值更明显：OSQP 最小（3.85e-17），Clarabel 最大（7.13e-7），与停止准则和精度设置有关；不能只看目标值接近。
+3. 没有 warm start，问题规模小、约束结构简单；结果只说明当前实现与成熟求解器在同一量级，不代表大规模或复杂约束下的性能。需要行业暴露、换手等一般线性约束时，OSQP / Clarabel 更合适；当前 FISTA 路径仍只支持预算 + 箱约束。
+4. 原始逐题结果见仓库 [`results/qp_solver_benchmark.json`](https://github.com/Herbariaa/invest-opt-engine/blob/main/results/qp_solver_benchmark.json)。
